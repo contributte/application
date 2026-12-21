@@ -7,8 +7,8 @@ use Tester\Assert;
 require_once __DIR__ . '/../../../../bootstrap.php';
 
 Toolkit::test(function (): void {
-	$b = new ProcessBuffer('date');
+	$b = new ProcessBuffer('echo hello');
 	$data = $b->read(128);
 
-	Assert::equal(trim(@exec('date')), trim($data));
+	Assert::equal('hello', trim($data));
 });
