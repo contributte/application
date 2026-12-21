@@ -73,15 +73,14 @@ function createStream(string $content): StreamInterface
 			$this->content = $content;
 		}
 
-		public function __toString(): string
-		{
-			return $this->content;
-		}
-
 		public function close(): void
 		{
+			// No-op
 		}
 
+		/**
+		 * @return resource|null
+		 */
 		public function detach()
 		{
 			return null;
@@ -107,7 +106,12 @@ function createStream(string $content): StreamInterface
 			return true;
 		}
 
-		public function seek(int $offset, int $whence = SEEK_SET): void
+		/**
+		 * @param int $offset
+		 * @param int $whence
+		 * @phpcsSuppress SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingNativeTypeHint
+		 */
+		public function seek($offset, $whence = SEEK_SET): void
 		{
 			$this->position = $offset;
 		}
@@ -122,7 +126,11 @@ function createStream(string $content): StreamInterface
 			return false;
 		}
 
-		public function write(string $string): int
+		/**
+		 * @param string $string
+		 * @phpcsSuppress SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingNativeTypeHint
+		 */
+		public function write($string): int
 		{
 			return 0;
 		}
@@ -132,7 +140,11 @@ function createStream(string $content): StreamInterface
 			return true;
 		}
 
-		public function read(int $length): string
+		/**
+		 * @param int $length
+		 * @phpcsSuppress SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingNativeTypeHint
+		 */
+		public function read($length): string
 		{
 			$data = substr($this->content, $this->position, $length);
 			$this->position += strlen($data);
@@ -145,9 +157,18 @@ function createStream(string $content): StreamInterface
 			return substr($this->content, $this->position);
 		}
 
-		public function getMetadata(?string $key = null)
+		/**
+		 * @param string|null $key
+		 * @phpcsSuppress SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingNativeTypeHint
+		 */
+		public function getMetadata($key = null): mixed
 		{
 			return $key === null ? [] : null;
+		}
+
+		public function __toString(): string
+		{
+			return $this->content;
 		}
 
 	};
